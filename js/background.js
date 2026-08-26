@@ -32,14 +32,14 @@
     initParticles();
   }
 
-  // Zarrachalar soni va ranglari
+  // Zarrachalar soni va ranglari (Luxury Emerald & Royal Gold)
   const PARTICLE_COUNT = Math.min(Math.floor(window.innerWidth / 28), 45);
   const COLORS = [
-    'rgba(108, 92, 231, 0.28)',  // Soft Violet
-    'rgba(142, 125, 238, 0.22)', // Light Lavender
-    'rgba(245, 158, 11, 0.20)',  // Golden Stardust
-    'rgba(241, 236, 224, 0.35)', // Warm Cream
-    'rgba(16, 185, 129, 0.18)'   // Mint fresh
+    'rgba(16, 185, 129, 0.28)',  // Emerald Green
+    'rgba(212, 175, 55, 0.25)',  // Royal Gold Stardust
+    'rgba(245, 158, 11, 0.22)',  // Golden Amber
+    'rgba(52, 211, 153, 0.20)',  // Mint Emerald
+    'rgba(241, 236, 224, 0.35)'  // Champagne Cream
   ];
 
   class Particle {

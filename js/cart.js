@@ -1,6 +1,7 @@
 /**
  * Voyage Gourmet - Savat & Telegram Buyurtma Integratsiyasi
  * Telegram manzili: https://t.me/muradjanovvn
+ * To'q Yashil (Emerald) & Oltin Luxury Format
  */
 
 const CART_STORAGE_KEY = 'voyage_gourmet_cart';
@@ -9,14 +10,26 @@ const TELEGRAM_USERNAME = 'muradjanovvn';
 class CartManager {
   constructor() {
     this.items = this.loadCart();
-    this.deliveryThreshold = 250000; // 250,000 so'mdan oshsa yetkazib berish bepul
+    this.deliveryThreshold = 250000;
     this.deliveryFee = 20000;
   }
 
   loadCart() {
     try {
       const data = localStorage.getItem(CART_STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
+      if (!data) return [];
+      const parsed = JSON.parse(data);
+      // Agar eski savatda noto'g'ri rasmlar bo'lsa yangilangan rasmlar bilan sinxronlashtirish
+      if (Array.isArray(parsed) && typeof PRODUCTS !== 'undefined') {
+        return parsed.map(item => {
+          const fresh = PRODUCTS.find(p => p.id === item.id);
+          if (fresh) {
+            return { ...item, image: fresh.image, name: fresh.name, origin: fresh.origin };
+          }
+          return item;
+        });
+      }
+      return parsed;
     } catch (e) {
       console.error('Savatni yuklashda xatolik:', e);
       return [];
@@ -100,12 +113,11 @@ class CartManager {
     const badges = document.querySelectorAll('.cart-counter-badge');
     badges.forEach(badge => {
       badge.classList.remove('badge-bounce');
-      void badge.offsetWidth; // Reflow
+      void badge.offsetWidth;
       badge.classList.add('badge-bounce');
     });
   }
 
-  // Telegramga yuboriladigan buyurtma xabarini shakllantirish
   generateTelegramOrderUrl(customerInfo = {}) {
     if (this.items.length === 0) return `https://t.me/${TELEGRAM_USERNAME}`;
 
@@ -154,11 +166,7 @@ class CartManager {
     // 1. Hisoblagichlarni yangilash
     document.querySelectorAll('.cart-counter-badge').forEach(badge => {
       badge.textContent = totalCount;
-      if (totalCount > 0) {
-        badge.style.display = 'flex';
-      } else {
-        badge.style.display = 'none';
-      }
+      badge.style.display = totalCount > 0 ? 'flex' : 'none';
     });
 
     // 2. Savat konteynerini yangilash
@@ -178,30 +186,30 @@ class CartManager {
     if (emptyState) emptyState.style.display = 'none';
     if (footerContainer) footerContainer.style.display = 'block';
 
-    // Savatdagi mahsulotlar HTMLi
+    // Savatdagi mahsulotlar HTMLi - ULTRA YUQORI KONTRAST & LUXURY EMERALD FORMAT
     cartItemsContainer.innerHTML = this.items.map(item => `
-      <div class="flex items-center gap-3 p-3 bg-violet-50/40 dark:bg-violet-950/40 rounded-2xl border border-violet-100/60 dark:border-violet-900/40 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-all">
-        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-violet-200/50 dark:border-violet-800/40 shadow-sm flex-shrink-0">
+      <div class="flex items-center gap-3.5 p-3.5 bg-emerald-50/70 dark:bg-emerald-950/60 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/60 shadow-sm">
+        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-emerald-300 dark:border-emerald-700 shadow-sm flex-shrink-0">
         
         <div class="flex-1 min-w-0">
-          <h4 class="font-bold text-sm truncate">${item.name}</h4>
-          <p class="text-xs text-violet-600 dark:text-violet-400 font-medium">${item.origin}</p>
-          <div class="text-xs font-bold text-violet-700 dark:text-violet-300 mt-1">${this.formatPrice(item.price * item.quantity)}</div>
+          <h4 class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${item.name}</h4>
+          <p class="text-xs text-emerald-700 dark:text-emerald-300 font-bold mt-0.5">${item.origin}</p>
+          <div class="text-xs font-black text-emerald-900 dark:text-amber-300 mt-1">${this.formatPrice(item.price * item.quantity)}</div>
         </div>
 
         <div class="flex flex-col items-end gap-2">
           <!-- O'chirish -->
-          <button onclick="cartManager.removeItem('${item.id}')" class="text-slate-400 hover:text-rose-500 transition-colors p-1" title="O'chirish">
+          <button onclick="cartManager.removeItem('${item.id}')" class="text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors p-1" title="O'chirish">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
 
-          <!-- Soni boshqaruvi -->
-          <div class="flex items-center bg-white dark:bg-violet-900/40 rounded-lg border border-violet-200 dark:border-violet-800/60 shadow-sm px-1 py-0.5">
-            <button onclick="cartManager.updateQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-800/50 rounded text-sm font-bold transition-colors">
+          <!-- Soni boshqaruvi (Dark modeda ham tiniq ko'rinadigan son) -->
+          <div class="flex items-center bg-white dark:bg-emerald-900/80 rounded-xl border border-emerald-300 dark:border-emerald-700 shadow-sm px-1 py-0.5">
+            <button onclick="cartManager.updateQuantity('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-800 rounded-lg text-sm font-black transition-colors">
               -
             </button>
-            <span class="w-6 text-center font-bold text-xs">${item.quantity}</span>
-            <button onclick="cartManager.updateQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-800/50 rounded text-sm font-bold transition-colors">
+            <span class="w-7 text-center font-black text-xs text-slate-900 dark:text-white">${item.quantity}</span>
+            <button onclick="cartManager.updateQuantity('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-800 rounded-lg text-sm font-black transition-colors">
               +
             </button>
           </div>
@@ -209,7 +217,7 @@ class CartManager {
       </div>
     `).join('');
 
-    // Narxlarni yangilash
+    // Narxlarni yangilash (Tungi rejimda tiniq va ravshan)
     const subtotalEl = document.getElementById('cart-subtotal-price');
     const deliveryEl = document.getElementById('cart-delivery-price');
     const totalEl = document.getElementById('cart-total-price');
@@ -218,11 +226,7 @@ class CartManager {
     if (subtotalEl) subtotalEl.textContent = this.formatPrice(subtotal);
     if (deliveryEl) {
       deliveryEl.textContent = delivery === 0 ? "Bepul (Aksiya)" : this.formatPrice(delivery);
-      if (delivery === 0) {
-        deliveryEl.className = "text-emerald-600 font-bold";
-      } else {
-        deliveryEl.className = "text-slate-700 font-bold";
-      }
+      deliveryEl.className = delivery === 0 ? "text-emerald-600 dark:text-emerald-400 font-extrabold" : "text-slate-800 dark:text-slate-200 font-extrabold";
     }
     if (totalEl) totalEl.textContent = this.formatPrice(total);
 
@@ -230,12 +234,8 @@ class CartManager {
       checkoutLink.href = this.generateTelegramOrderUrl();
     }
 
-    // Lucide ikonlarini qayta chizish
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+    if (window.lucide) window.lucide.createIcons();
   }
 }
 
-// Global cartManager instansiyasi
 const cartManager = new CartManager();
