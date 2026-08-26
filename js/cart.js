@@ -180,13 +180,13 @@ class CartManager {
 
     // Savatdagi mahsulotlar HTMLi
     cartItemsContainer.innerHTML = this.items.map(item => `
-      <div class="flex items-center gap-3 p-3 bg-violet-50/50 rounded-2xl border border-violet-100/60 hover:bg-violet-50 transition-all">
-        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-violet-200/50 shadow-sm flex-shrink-0">
+      <div class="flex items-center gap-3 p-3 bg-violet-50/40 dark:bg-violet-950/40 rounded-2xl border border-violet-100/60 dark:border-violet-900/40 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-all">
+        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-violet-200/50 dark:border-violet-800/40 shadow-sm flex-shrink-0">
         
         <div class="flex-1 min-w-0">
-          <h4 class="font-bold text-sm text-slate-800 truncate">${item.name}</h4>
-          <p class="text-xs text-violet-600 font-medium">${item.origin}</p>
-          <div class="text-xs font-bold text-violet-700 mt-1">${this.formatPrice(item.price * item.quantity)}</div>
+          <h4 class="font-bold text-sm truncate">${item.name}</h4>
+          <p class="text-xs text-violet-600 dark:text-violet-400 font-medium">${item.origin}</p>
+          <div class="text-xs font-bold text-violet-700 dark:text-violet-300 mt-1">${this.formatPrice(item.price * item.quantity)}</div>
         </div>
 
         <div class="flex flex-col items-end gap-2">
@@ -196,12 +196,12 @@ class CartManager {
           </button>
 
           <!-- Soni boshqaruvi -->
-          <div class="flex items-center bg-white rounded-lg border border-violet-200 shadow-sm px-1 py-0.5">
-            <button onclick="cartManager.updateQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-violet-700 hover:bg-violet-100 rounded text-sm font-bold transition-colors">
+          <div class="flex items-center bg-white dark:bg-violet-900/40 rounded-lg border border-violet-200 dark:border-violet-800/60 shadow-sm px-1 py-0.5">
+            <button onclick="cartManager.updateQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-800/50 rounded text-sm font-bold transition-colors">
               -
             </button>
-            <span class="w-6 text-center font-bold text-xs text-slate-800">${item.quantity}</span>
-            <button onclick="cartManager.updateQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-violet-700 hover:bg-violet-100 rounded text-sm font-bold transition-colors">
+            <span class="w-6 text-center font-bold text-xs">${item.quantity}</span>
+            <button onclick="cartManager.updateQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-800/50 rounded text-sm font-bold transition-colors">
               +
             </button>
           </div>

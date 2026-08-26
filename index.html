@@ -3,41 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Voyage Gourmet — Sayohat Ruhiyatidagi Estetik Oziq-Ovqat Do'koni</title>
+  <title>Voyage Gourmet — Sayohat Ruhiyatidagi Fable & Estetik Oziq-Ovqat Do'koni</title>
   <meta name="description" content="Dunyoning eng yaxshi bog'lari va yaylovlaridan saralangan 100+ organik va tansiq oziq-ovqat mahsulotlari. Buyurtma berish: @muradjanovvn">
 
   <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            violet: {
-              50: '#F6F4FE',
-              100: '#EDE9FD',
-              200: '#DDD5FB',
-              300: '#C2B3F7',
-              400: '#9F85F1',
-              500: '#6C5CE7',
-              600: '#5843E0',
-              700: '#4834D4',
-              800: '#3827A7',
-              900: '#231666',
-              950: '#160D3D',
-            },
-            cream: {
-              50: '#FCFBF7',
-              100: '#F8F5EC',
-              200: '#F1ECE0',
-              300: '#E6DCCF',
-              400: '#D8CBBA',
-            }
+          fontFamily: {
+            fable: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
       }
@@ -51,7 +34,7 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="text-slate-800 antialiased selection:bg-violet-500 selection:text-white">
+<body class="antialiased selection:bg-violet-500 selection:text-white">
 
   <!-- =========================================================================
        FONDA MAYIN VA ESTETIK HARAKATLANUVCHI ORBLAR & CANVAS
@@ -63,7 +46,7 @@
   </div>
 
   <!-- =========================================================================
-       3-SONIYALIK FOYDALI XUSUSIYATLAR VA MOTIVATSIYA POP-UP KONTEYNERI
+       5-SONIYALIK FOYDALI XUSUSIYATLAR VA MOTIVATSIYA POP-UP KONTEYNERI
        ========================================================================= -->
   <div id="benefit-toast-container"></div>
 
@@ -72,7 +55,7 @@
        ========================================================================= -->
   <header class="site-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-4">
+      <div class="flex items-center justify-between h-20 gap-3">
         
         <!-- Logo & Brend -->
         <a href="#" class="flex items-center gap-3 group text-decoration-none">
@@ -81,37 +64,48 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-xl tracking-tight text-slate-900 font-serif">Voyage</span>
-              <span class="text-xs font-bold text-violet-600 bg-violet-100/90 px-2 py-0.5 rounded-full uppercase tracking-wider">Gourmet</span>
+              <span class="font-extrabold text-xl tracking-tight font-serif-fable">Voyage</span>
+              <span class="text-[11px] font-bold text-violet-700 dark:text-violet-300 bg-violet-100/90 dark:bg-violet-900/60 px-2 py-0.5 rounded-full uppercase tracking-wider">Gourmet</span>
             </div>
-            <p class="text-[11px] text-slate-500 font-medium">Dunyo bo'ylab lazzat sayohati</p>
+            <p class="text-[11px] opacity-70 font-medium">Dunyo bo'ylab lazzat afsonasi</p>
           </div>
         </a>
 
         <!-- Jonli Qidiruv Qatori (Desktop) -->
         <div class="hidden md:flex flex-1 max-w-md mx-4">
           <div class="relative w-full">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none opacity-50">
               <i data-lucide="search" class="w-4 h-4"></i>
             </span>
             <input 
               type="text" 
               id="global-search-input" 
-              placeholder="Mahsulot, toifa yoki davlat bo'yicha qidiring (masalan: Mango, Avokado, Salmon)..."
-              class="w-full pl-10 pr-4 py-2.5 bg-white/80 border border-violet-200/80 rounded-2xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all shadow-sm"
+              placeholder="Mango, Avokado, Salmon, Kaju, Asal yoki davlat nomi..."
+              class="w-full pl-10 pr-4 py-2.5 bg-white/70 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/40 rounded-2xl text-sm placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all shadow-sm"
             >
           </div>
         </div>
 
-        <!-- O'ng Tugmalar: Telegram, Sevimlilar, Savat -->
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- O'ng Tugmalar: Tungi Rejim, Telegram, Sevimlilar, Savat -->
+        <div class="flex items-center gap-2 sm:gap-3">
           
+          <!-- TUNGI REJIM (DARK MODE) SWITCHER TUGMASI -->
+          <button 
+            onclick="toggleTheme()" 
+            class="theme-toggle-btn"
+            title="Tungi / Kunduzgi rejimni almashtirish"
+          >
+            <span id="theme-icon-slot">
+              <i data-lucide="moon" class="w-5 h-5 text-violet-700"></i>
+            </span>
+          </button>
+
           <!-- Telegram Tezkor Aloqa -->
           <a 
             href="https://t.me/muradjanovvn" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-50 text-sky-700 hover:bg-sky-100/80 border border-sky-200/60 font-semibold text-xs transition-all shadow-sm"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100/80 border border-sky-200/60 dark:border-sky-800/40 font-semibold text-xs transition-all shadow-sm"
             title="Telegramda bog'lanish"
           >
             <i data-lucide="send" class="w-3.5 h-3.5 text-sky-500"></i>
@@ -121,7 +115,7 @@
           <!-- Sevimlilar Tugmasi -->
           <button 
             onclick="filterByCategory('all')" 
-            class="relative p-2.5 rounded-2xl bg-white/80 border border-violet-100 text-slate-600 hover:text-rose-500 hover:bg-rose-50/50 transition-all shadow-sm"
+            class="relative p-2.5 rounded-2xl bg-white/70 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900/40 text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:bg-rose-50/50 transition-all shadow-sm"
             title="Sevimlilar"
           >
             <i data-lucide="heart" class="w-5 h-5"></i>
@@ -130,7 +124,7 @@
             </span>
           </button>
 
-          <!-- Savat Tugmasi (Cart Drawer ochuvchi) -->
+          <!-- Savat Tugmasi (Cart Drawer) -->
           <button 
             onclick="toggleCart(true)" 
             class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-violet-500 text-white font-bold text-sm shadow-lg shadow-violet-500/25 hover:from-violet-700 hover:to-violet-600 hover:scale-[1.02] transition-all"
@@ -138,7 +132,7 @@
           >
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Savat</span>
-            <span class="cart-counter-badge w-5 h-5 rounded-full bg-amber-400 text-slate-900 text-[11px] font-black flex items-center justify-center shadow-sm" style="display: none;">
+            <span class="cart-counter-badge w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black flex items-center justify-center shadow-sm" style="display: none;">
               0
             </span>
           </button>
@@ -148,58 +142,58 @@
       <!-- Mobil Qidiruv Qatori (Mobile) -->
       <div class="md:hidden pb-3">
         <div class="relative w-full">
-          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none opacity-50">
             <i data-lucide="search" class="w-4 h-4"></i>
           </span>
           <input 
             type="text" 
             placeholder="Mahsulot yoki toifani qidiring..."
             oninput="AppState.searchQuery = this.value; renderAllCategories();"
-            class="w-full pl-10 pr-4 py-2 bg-white/90 border border-violet-200/80 rounded-xl text-xs placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 shadow-sm"
+            class="w-full pl-10 pr-4 py-2 bg-white/80 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/40 rounded-xl text-xs placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-violet-500 shadow-sm"
           >
         </div>
       </div>
     </div>
 
     <!-- 10 TA KATEGORIYA QUICK NAVIGATION BAR -->
-    <div class="border-t border-violet-100/70 bg-white/70 backdrop-blur-md">
+    <div class="border-t border-violet-100/70 dark:border-violet-900/40 bg-white/40 dark:bg-violet-950/20 backdrop-blur-md">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
         <div id="category-pills-bar" class="category-nav-scroll">
-          <!-- JS orqali toifalar to'ldiriladi -->
+          <!-- JS orqali to'ldiriladi -->
         </div>
       </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       HERO BANNER & SAYOHATGA ILHOM QISMI
+       HERO BANNER (FABLE & VOYAGE STORYTELLING)
        ========================================================================= -->
-  <section class="relative pt-8 pb-12 overflow-hidden">
+  <section class="relative pt-8 pb-10 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative rounded-3xl bg-gradient-to-br from-violet-900 via-violet-800 to-indigo-950 text-white p-8 md:p-14 overflow-hidden shadow-2xl shadow-violet-950/20 border border-violet-700/40">
+      <div class="relative rounded-3xl bg-gradient-to-br from-violet-950 via-violet-900 to-indigo-950 text-white p-8 md:p-14 overflow-hidden shadow-2xl shadow-violet-950/30 border border-violet-700/30">
         
         <!-- Yulduzli & Geometrik bezaklar -->
         <div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-violet-600/30 filter blur-3xl pointer-events-none"></div>
-        <div class="absolute top-6 right-10 text-violet-400/20 text-9xl font-serif select-none pointer-events-none">✨</div>
+        <div class="absolute top-6 right-10 text-amber-300/10 text-9xl font-serif select-none pointer-events-none">✨</div>
 
         <div class="relative z-10 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 text-xs font-bold mb-5">
-            <span>🌍</span>
-            <span>10 xil qit'a va vodiylardan to'g'ridan-to'g'ri xarid</span>
+            <span>⚜️</span>
+            <span>10 xil hududning tabiiy durdonalari jamlangan Fable do'koni</span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-serif tracking-tight leading-tight text-cream-50">
-            Taomlar orqali butun dunyo bo'ylab <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-violet-200 to-cream-100">lazzatli sayohat</span>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-serif-fable tracking-tight leading-tight text-amber-50">
+            Dunyodagi eng sara taomlar orqali <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-violet-200 to-cream-100">sehrli lazzat sayohati</span>
           </h1>
 
           <p class="mt-4 text-violet-100/90 text-sm sm:text-base md:text-lg leading-relaxed font-normal">
-            Alp tog'larining shifobaxsh pishloqlaridan tortib, Hindistonning quyoshli mangolarigacha — har bir mahsulot unikal kelib chiqish tarixi va salomatlik kuchi bilan boyitilgan.
+            Alp tog'larining shifobaxsh pishloqlari, Vyetnamning qarsildoq yirik kajulari va Zominning toza kiyiko'ti asallari — har bir tanlov sog'lom turmush tarzingizga quvvat bag'ishlaydi.
           </p>
 
-          <!-- Afzalliklar & Xususiyatlar ko'rsatkichlari -->
+          <!-- Afzalliklar & Xususiyatlar -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/15 text-xs">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-violet-700/60 border border-violet-500/50 flex items-center justify-center text-amber-300 text-base">
+              <div class="w-8 h-8 rounded-xl bg-violet-800/80 border border-violet-600/50 flex items-center justify-center text-amber-300 text-base">
                 🥬
               </div>
               <div>
@@ -209,7 +203,7 @@
             </div>
 
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-violet-700/60 border border-violet-500/50 flex items-center justify-center text-emerald-300 text-base">
+              <div class="w-8 h-8 rounded-xl bg-violet-800/80 border border-violet-600/50 flex items-center justify-center text-emerald-300 text-base">
                 ⚡
               </div>
               <div>
@@ -219,7 +213,7 @@
             </div>
 
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-violet-700/60 border border-violet-500/50 flex items-center justify-center text-sky-300 text-base">
+              <div class="w-8 h-8 rounded-xl bg-violet-800/80 border border-violet-600/50 flex items-center justify-center text-sky-300 text-base">
                 💬
               </div>
               <div>
@@ -229,12 +223,12 @@
             </div>
 
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-violet-700/60 border border-violet-500/50 flex items-center justify-center text-rose-300 text-base">
+              <div class="w-8 h-8 rounded-xl bg-violet-800/80 border border-violet-600/50 flex items-center justify-center text-rose-300 text-base">
                 💡
               </div>
               <div>
-                <strong class="block text-white font-bold">3s Motivatsiya</strong>
-                <span class="text-violet-200 text-[11px]">Har bir xaridda ma'lumot</span>
+                <strong class="block text-white font-bold">5s Maslahat</strong>
+                <span class="text-violet-200 text-[11px]">Foydali xususiyatlar</span>
               </div>
             </div>
           </div>
@@ -247,38 +241,38 @@
        SARALASH VA TEG FILTRLARI PANELI
        ========================================================================= -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/70 backdrop-blur-md p-4 rounded-2xl border border-violet-100 shadow-sm">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/60 dark:bg-violet-950/30 backdrop-blur-md p-4 rounded-2xl border border-violet-100 dark:border-violet-900/40 shadow-sm">
       
-      <!-- Teglar (Organik, Vegan, Keto, Oqsil...) -->
+      <!-- Teglar -->
       <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
-        <span class="text-xs font-bold text-slate-400 mr-1 flex items-center gap-1">
+        <span class="text-xs font-bold opacity-50 mr-1 flex items-center gap-1">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
           Filtr:
         </span>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-100 text-violet-800 hover:bg-violet-200 transition-colors active" data-tag="all">
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-100 dark:bg-violet-900/80 text-violet-800 dark:text-violet-200 transition-colors active" data-tag="all">
           Barchasi
         </button>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors" data-tag="organik">
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-violet-900/30 text-slate-600 dark:text-slate-300 hover:bg-violet-100 transition-colors" data-tag="organik">
           🌿 Organik
         </button>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors" data-tag="keto">
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-violet-900/30 text-slate-600 dark:text-slate-300 hover:bg-violet-100 transition-colors" data-tag="keto">
           🥑 Keto / Kam uglevod
         </button>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors" data-tag="detoks">
-          🌱 Detoks & Tozalash
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-violet-900/30 text-slate-600 dark:text-slate-300 hover:bg-violet-100 transition-colors" data-tag="detoks">
+          🌱 Detoks
         </button>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors" data-tag="oqsil">
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-violet-900/30 text-slate-600 dark:text-slate-300 hover:bg-violet-100 transition-colors" data-tag="oqsil">
           💪 Yuqori Oqsil
         </button>
-        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-violet-100 hover:text-violet-700 transition-colors" data-tag="immunitet">
+        <button class="tag-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-violet-900/30 text-slate-600 dark:text-slate-300 hover:bg-violet-100 transition-colors" data-tag="immunitet">
           🛡 Immunitet
         </button>
       </div>
 
-      <!-- Narx va Baho bo'yicha saralash -->
+      <!-- Saralash -->
       <div class="flex items-center gap-2 self-end sm:self-auto w-full sm:w-auto justify-end">
-        <label for="sort-select" class="text-xs text-slate-500 font-medium">Saralash:</label>
-        <select id="sort-select" class="bg-white border border-violet-200 text-xs font-bold text-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 shadow-sm cursor-pointer">
+        <label for="sort-select" class="text-xs opacity-70 font-medium">Saralash:</label>
+        <select id="sort-select" class="bg-white dark:bg-violet-900/40 border border-violet-200 dark:border-violet-800/50 text-xs font-bold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 shadow-sm cursor-pointer text-slate-800 dark:text-slate-200">
           <option value="popular">Ommabopligi bo'yicha</option>
           <option value="rating">Yuqori baholanganlar ★</option>
           <option value="price-asc">Narxi: Avval arzonroq</option>
@@ -298,39 +292,39 @@
   </main>
 
   <!-- =========================================================================
-       SAYOHAT KAFOLATLARI & TELEGRAMDA BOG'LANISH BLOKI
+       SAYOHAT KAFOLATLARI & TELEGRAMDA BOG'LANISH
        ========================================================================= -->
-  <section class="bg-gradient-to-b from-cream-100 to-violet-50/60 border-t border-violet-100 py-16">
+  <section class="bg-violet-50/40 dark:bg-violet-950/20 border-t border-violet-100 dark:border-violet-900/40 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         
-        <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl border border-violet-100 shadow-sm text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mb-4">
+        <div class="bg-white/70 dark:bg-violet-900/20 backdrop-blur-md p-8 rounded-3xl border border-violet-100 dark:border-violet-900/40 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-violet-100 dark:bg-violet-900/60 text-violet-700 dark:text-violet-300 flex items-center justify-center text-2xl mb-4">
             ✈️
           </div>
-          <h3 class="font-extrabold text-lg text-slate-900">Dunyo Bo'ylab Saralangan</h3>
-          <p class="text-slate-500 text-xs mt-2 leading-relaxed">
+          <h3 class="font-extrabold text-lg font-serif-fable">Dunyo Bo'ylab Saralangan</h3>
+          <p class="opacity-70 text-xs mt-2 leading-relaxed">
             Mahsulotlarimiz shunchaki oziq-ovqat emas, balki dunyoning eng yaxshi hududlaridan to'g'ridan-to'g'ri keltirilgan tansiq durdonalardir.
           </p>
         </div>
 
-        <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl border border-violet-100 shadow-sm text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">
+        <div class="bg-white/70 dark:bg-violet-900/20 backdrop-blur-md p-8 rounded-3xl border border-violet-100 dark:border-violet-900/40 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl mb-4">
             🌿
           </div>
-          <h3 class="font-extrabold text-lg text-slate-900">Toza Organik & Sarxil</h3>
-          <p class="text-slate-500 text-xs mt-2 leading-relaxed">
+          <h3 class="font-extrabold text-lg font-serif-fable">Toza Organik & Sarxil</h3>
+          <p class="opacity-70 text-xs mt-2 leading-relaxed">
             Kimyoviy moddalarsiz, eng yangi va tabiiy ozuqaviy moddalarga to'yingan holda dasturxoningizga yetkazib beriladi.
           </p>
         </div>
 
-        <div class="bg-white/80 backdrop-blur-md p-8 rounded-3xl border border-violet-100 shadow-sm text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mb-4">
+        <div class="bg-white/70 dark:bg-violet-900/20 backdrop-blur-md p-8 rounded-3xl border border-violet-100 dark:border-violet-900/40 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 flex items-center justify-center text-2xl mb-4">
             📱
           </div>
-          <h3 class="font-extrabold text-lg text-slate-900">Telegramda 24/7 Maslahat</h3>
-          <p class="text-slate-500 text-xs mt-2 leading-relaxed">
-            Buyurtmangiz bo'yicha har qanday savollarga <a href="https://t.me/muradjanovvn" target="_blank" class="text-sky-600 font-bold underline">@muradjanovvn</a> orqali bir necha daqiqada javob oling.
+          <h3 class="font-extrabold text-lg font-serif-fable">Telegramda 24/7 Maslahat</h3>
+          <p class="opacity-70 text-xs mt-2 leading-relaxed">
+            Buyurtmangiz bo'yicha har qanday savollarga <a href="https://t.me/muradjanovvn" target="_blank" class="text-sky-600 dark:text-sky-400 font-bold underline">@muradjanovvn</a> orqali bir necha daqiqada javob oling.
           </p>
         </div>
 
@@ -345,17 +339,17 @@
 
   <div id="cart-drawer">
     <!-- Savat Shapkasi -->
-    <div class="p-6 border-b border-violet-100 flex items-center justify-between bg-violet-50/50">
+    <div class="p-6 border-b border-violet-100 dark:border-violet-900/40 flex items-center justify-between bg-violet-50/40 dark:bg-violet-950/40">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-300">
+        <div class="w-10 h-10 rounded-xl bg-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-400/20">
           <i data-lucide="shopping-bag" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="font-extrabold text-lg text-slate-900">Xarid Savati</h3>
-          <p class="text-xs text-slate-500 font-medium">Tanlangan mahsulotlaringiz</p>
+          <h3 class="font-extrabold text-lg font-serif-fable">Xarid Savati</h3>
+          <p class="text-xs opacity-60 font-medium">Tanlangan mahsulotlaringiz</p>
         </div>
       </div>
-      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white text-slate-500 hover:text-slate-800 border border-violet-100 flex items-center justify-center transition-colors">
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white dark:bg-violet-900/50 text-slate-500 hover:text-slate-800 dark:text-slate-300 border border-violet-100 dark:border-violet-900/50 flex items-center justify-center transition-colors">
         ✕
       </button>
     </div>
@@ -367,12 +361,12 @@
 
     <!-- Bo'sh Savat Ko'rinishi -->
     <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center" style="display: none;">
-      <div class="w-20 h-20 rounded-full bg-violet-100 flex items-center justify-center text-3xl mb-4 text-violet-600">
+      <div class="w-20 h-20 rounded-full bg-violet-100 dark:bg-violet-900/50 flex items-center justify-center text-3xl mb-4 text-violet-600 dark:text-violet-300">
         🛒
       </div>
-      <h4 class="font-bold text-slate-800 text-base">Savatingiz hozircha bo'sh</h4>
-      <p class="text-slate-500 text-xs mt-1 max-w-xs">
-        Bizning 10 ta toifamizdagi saralangan mahsulotlardan birini savatga qo'shing va foydali ma'lumotlarga ega bo'ling.
+      <h4 class="font-bold text-base font-serif-fable">Savatingiz hozircha bo'sh</h4>
+      <p class="opacity-60 text-xs mt-1 max-w-xs">
+        Bizning 10 ta toifamizdagi saralangan mahsulotlardan birini savatga qo'shing va 5 soniyalik foydali ma'lumotlarga ega bo'ling.
       </p>
       <button onclick="toggleCart(false)" class="btn-primary mt-6 text-xs">
         Xaridni boshlash
@@ -380,19 +374,19 @@
     </div>
 
     <!-- Savatning Pastki Hisob-Kitob Qismi -->
-    <div id="cart-footer-details" class="p-6 border-t border-violet-100 bg-cream-50/80">
+    <div id="cart-footer-details" class="p-6 border-t border-violet-100 dark:border-violet-900/40 bg-violet-50/20 dark:bg-violet-950/30">
       <div class="space-y-2 text-xs mb-4">
-        <div class="flex justify-between text-slate-600">
+        <div class="flex justify-between opacity-80">
           <span>Mahsulotlar summasi:</span>
-          <strong id="cart-subtotal-price" class="text-slate-900 font-bold">0 so'm</strong>
+          <strong id="cart-subtotal-price" class="font-bold">0 so'm</strong>
         </div>
-        <div class="flex justify-between text-slate-600">
+        <div class="flex justify-between opacity-80">
           <span>Yetkazib berish (250 mingdan bepul):</span>
-          <span id="cart-delivery-price" class="text-slate-900 font-bold">0 so'm</span>
+          <span id="cart-delivery-price" class="font-bold">0 so'm</span>
         </div>
-        <div class="pt-2 border-t border-violet-200/60 flex justify-between text-sm">
-          <strong class="text-slate-900 font-black">Jami to'lov:</strong>
-          <strong id="cart-total-price" class="text-violet-800 font-black text-base">0 so'm</strong>
+        <div class="pt-2 border-t border-violet-200/60 dark:border-violet-800/40 flex justify-between text-sm">
+          <strong class="font-black font-serif-fable">Jami to'lov:</strong>
+          <strong id="cart-total-price" class="text-violet-700 dark:text-violet-300 font-black text-base">0 so'm</strong>
         </div>
       </div>
 
@@ -407,14 +401,14 @@
         <span>Telegram orqali Buyurtma Berish</span>
       </a>
 
-      <p class="text-center text-[11px] text-slate-400 mt-2.5">
-        To'g'ridan-to'g'ri <strong class="text-violet-700">@muradjanovvn</strong> ga buyurtma tafsilotlari yuboriladi
+      <p class="text-center text-[11px] opacity-60 mt-2.5">
+        To'g'ridan-to'g'ri <strong class="text-violet-600 dark:text-violet-400">@muradjanovvn</strong> ga buyurtma yuboriladi
       </p>
     </div>
   </div>
 
   <!-- =========================================================================
-       MAHSULOT BATAFSIL KO'RISH MODALI (DETAIL MODAL)
+       MAHSULOT BATAFSIL KO'RISH MODALI
        ========================================================================= -->
   <div id="product-modal" onclick="if(event.target === this) closeProductModal()">
     <div id="product-modal-container" class="modal-content-card">
@@ -423,7 +417,7 @@
   </div>
 
   <!-- =========================================================================
-       FOOTER (PODVAL)
+       FOOTER
        ========================================================================= -->
   <footer class="bg-slate-950 text-white pt-16 pb-12 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -436,12 +430,12 @@
               <i data-lucide="compass" class="w-5 h-5"></i>
             </div>
             <div>
-              <span class="font-bold text-xl font-serif text-white">Voyage Gourmet</span>
-              <span class="block text-[10px] text-violet-400 uppercase tracking-wider font-semibold">Organik & Gurme Oziq-Ovqat</span>
+              <span class="font-bold text-xl font-serif-fable text-white">Voyage Gourmet</span>
+              <span class="block text-[10px] text-violet-400 uppercase tracking-wider font-semibold">Organik & Fable Oziq-Ovqat</span>
             </div>
           </div>
           <p class="text-slate-400 text-xs leading-relaxed max-w-md">
-            Biz har bir inson salomat va mazali taomlar orqali dunyo lazzatlarini his qilishi uchun eng sara mevalar, pishloqlar, ziravorlar va superfoodlarni jamladik.
+            Biz har bir inson salomat va mazali taomlar orqali dunyo lazzatlarini his qilishi uchun eng sara mevalar, pishloqlar, yong'oqlar va superfoodlarni jamladik.
           </p>
           <div class="pt-2">
             <a href="https://t.me/muradjanovvn" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-900/60 hover:bg-violet-800 text-violet-200 border border-violet-700/50 font-bold transition-all">
@@ -453,7 +447,7 @@
 
         <!-- 10 ta Kategoriya Havolalari -->
         <div>
-          <h4 class="font-bold text-sm text-white mb-3">Toifalar</h4>
+          <h4 class="font-bold text-sm text-white mb-3 font-serif-fable">Toifalar</h4>
           <ul class="space-y-2 text-slate-400">
             <li><a href="#cat-mevalar" class="hover:text-violet-400 transition-colors">🌴 Bog' & Tropik Mevalar</a></li>
             <li><a href="#cat-sabzavotlar" class="hover:text-violet-400 transition-colors">🥬 Sabzavot & Ko'katlar</a></li>
@@ -463,9 +457,9 @@
           </ul>
         </div>
 
-        <!-- Qo'shimcha Toifalar & Aloqa -->
+        <!-- Gurme & Salomatlik -->
         <div>
-          <h4 class="font-bold text-sm text-white mb-3">Gurme & Salomatlik</h4>
+          <h4 class="font-bold text-sm text-white mb-3 font-serif-fable">Gurme & Salomatlik</h4>
           <ul class="space-y-2 text-slate-400">
             <li><a href="#cat-yongoqlar" class="hover:text-violet-400 transition-colors">🥜 Yong'oq & Quruq Mevalar</a></li>
             <li><a href="#cat-asal_jem" class="hover:text-violet-400 transition-colors">🍯 Asal & Yong'oq Pastasi</a></li>
@@ -485,7 +479,7 @@
   </footer>
 
   <!-- =========================================================================
-       SKRIPTLAR (SCRIPTS)
+       SKRIPTLAR
        ========================================================================= -->
   <script src="js/products.js"></script>
   <script src="js/background.js"></script>

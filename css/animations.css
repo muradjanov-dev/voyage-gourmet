@@ -1,84 +1,42 @@
 /* ==========================================================================
-   Voyage Gourmet - Animations & Keyframes
-   Mayda va estetik harakatlar, Pop-up animatsiyalari, Micro-interactions
+   Voyage Gourmet - Animations & Fable Effects
+   5 Soniyalik Pop-up taymeri, Fable & Tungi Rejim Harakatlari
    ========================================================================== */
 
 /* 1. Fonda Mayin Suzuvchi Nur Sharlari (Ambient Floating Orbs) */
 @keyframes floatOrb1 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-25px, 25px) scale(0.95);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(35px, -55px) scale(1.12); }
+  66% { transform: translate(-30px, 30px) scale(0.92); }
+  100% { transform: translate(0px, 0px) scale(1); }
 }
 
 @keyframes floatOrb2 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(-40px, 40px) scale(1.15);
-  }
-  66% {
-    transform: translate(35px, -30px) scale(0.9);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(-45px, 45px) scale(1.15); }
+  66% { transform: translate(40px, -35px) scale(0.88); }
+  100% { transform: translate(0px, 0px) scale(1); }
 }
 
 @keyframes floatOrb3 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  50% {
-    transform: translate(25px, -35px) scale(1.08);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
 }
 
 .ambient-orb-1 {
-  animation: floatOrb1 18s ease-in-out infinite;
+  animation: floatOrb1 20s ease-in-out infinite;
 }
 
 .ambient-orb-2 {
-  animation: floatOrb2 22s ease-in-out infinite;
+  animation: floatOrb2 24s ease-in-out infinite;
 }
 
 .ambient-orb-3 {
-  animation: floatOrb3 26s ease-in-out infinite;
+  animation: floatOrb3 28s ease-in-out infinite;
 }
 
-/* 2. Mayin Zarracha Suzishi */
-@keyframes gentleDrift {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translateY(-15px) rotate(5deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.7;
-  }
-}
-
-.animate-gentle-drift {
-  animation: gentleDrift 6s ease-in-out infinite;
-}
-
-/* 3. 3 Soniyalik Pop-up Oynasi Animatsiyasi (Slide + Spring) */
+/* 2. 5 SONIYALIK POP-UP OYNASI VA TAYMERI */
 @keyframes popupSlideIn {
   0% {
     opacity: 0;
@@ -117,79 +75,54 @@
   animation: popupSlideOut 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* 3 Soniyalik Progress Bar Taymeri */
-@keyframes shrinkProgress {
-  0% {
-    width: 100%;
-  }
-  100% {
-    width: 0%;
-  }
+/* 5 Soniyalik Progress Bar Taymeri (5s linear) */
+@keyframes shrinkProgress5s {
+  0% { width: 100%; }
+  100% { width: 0%; }
 }
 
 .popup-progress-bar {
-  animation: shrinkProgress 3s linear forwards;
+  animation: shrinkProgress5s 5s linear forwards;
 }
 
-/* 4. Mahsulot Kartochkasi Suzishi va Nur Chaqnashi */
+/* 3. Fable Kartochkalar Suzishi va Oltin Nur Qatlami */
 .product-card {
-  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: all 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 35px -10px rgba(108, 92, 231, 0.18), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-8px) scale(1.01);
 }
 
 .product-card .card-img {
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .product-card:hover .card-img {
-  transform: scale(1.07);
+  transform: scale(1.08);
 }
 
-/* 5. Savat Badji Sakrashi (Cart Bounce) */
+/* 4. Savat Badji Sakrashi (Cart Bounce) */
 @keyframes cartBadgeBounce {
-  0%, 100% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.35) rotate(-6deg);
-  }
-  70% {
-    transform: scale(0.9) rotate(3deg);
-  }
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.35) rotate(-6deg); }
+  70% { transform: scale(0.9) rotate(3deg); }
 }
 
 .badge-bounce {
   animation: cartBadgeBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* 6. Pulse & Glow Effekti */
-@keyframes subtlePulse {
-  0%, 100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
+/* 5. Tungi Rejim O'tish Animatsiyasi */
+html.dark-theme,
+html.dark-theme body {
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.animate-pulse-glow {
-  animation: subtlePulse 3s ease-in-out infinite;
-}
-
-/* 7. Shimmer (Nur o'tishi) */
+/* 6. Shimmer Effekti */
 @keyframes shimmerPass {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 .shimmer-effect {
@@ -204,22 +137,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
   transform: translateX(-100%);
 }
 
 .shimmer-effect:hover::after {
   animation: shimmerPass 0.8s ease;
-}
-
-/* 8. Sayohat Belgisi Aylanishi */
-@keyframes compassRotate {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(15deg); }
-  75% { transform: rotate(-15deg); }
-  100% { transform: rotate(0deg); }
-}
-
-.compass-wiggle:hover {
-  animation: compassRotate 0.8s ease-in-out;
 }
